@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For You 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #ffeef6;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+    .card { text-align: center; }
+    .kitty { width: 200px; height: auto; }
+    h2 { margin: 16px 0 20px; font-weight: 600; }
+
+    .buttons {
+      position: relative;
+      width: 240px;
+      height: 60px;
+      margin: 0 auto;
+    }
+
+    button {
+      padding: 10px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #noBtn {
+      position: absolute;
+      left: 0;
+      top: 0;
+      background: #ddd;
+    }
+
+    #yesBtn {
+      position: absolute;
+      left: 120px;
+      top: 0;
+      background: #ff7eb3;
+      color: white;
+    }
+
+    .firework {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      animation: explode 1s ease-out forwards;
+    }
+    @keyframes explode {
+      0% { transform: translate(0,0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="kitty" src="https://i.imgur.com/3q4R7vW.png" alt="Hello Kitty">
+    <h2>Have you ever hated me?</h2>
+
+    <div class="buttons">
+      <button id="noBtn">No</button>
+      <button id="yesBtn">Yes</button>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+
+    function moveYesButton() {
+      const padding = 10;
+      const maxX = 240 - yesBtn.offsetWidth - padding;
+      const maxY = 60 - yesBtn.offsetHeight - padding;
+      const x = Math.random() * maxX + padding;
+      const y = Math.random() * maxY + padding;
+      yesBtn.style.left = x + "px";
+      yesBtn.style.top = y + "px";
+    }
+
+    yesBtn.addEventListener("mouseover", moveYesButton);
+
+    document.getElementById("noBtn").addEventListener("click", () => {
+      for (let i = 0; i < 50; i++) {
+        const fw = document.createElement("div");
+        fw.className = "firework";
+        fw.style.left = (window.innerWidth / 2) + "px";
+        fw.style.top = (window.innerHeight / 2) + "px";
+        fw.style.background = `hsl(${Math.random() * 360}, 100%, 60%)`;
+        fw.style.setProperty("--x", `${(Math.random()-0.5)*400}px`);
+        fw.style.setProperty("--y", `${(Math.random()-0.5)*400}px`);
+        document.body.appendChild(fw);
+        setTimeout(() => fw.remove(), 1000);
+      }
+    });
+  </script>
+</body>
+</html>
